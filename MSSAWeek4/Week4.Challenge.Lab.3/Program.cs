@@ -17,3 +17,30 @@ Output: ["h","a","n","n","a","H"]
 
 */
 
+Console.WriteLine("Input:");
+char[] input = Console.ReadLine().ToCharArray();
+
+
+ReverseString(input);
+Console.WriteLine($"Output: {new string (input)}");
+
+static void ReverseString (char[] s)
+{
+  int left = 0;
+  int right = s.Length - 1;
+  while (left < right)
+  {
+    char temp = s[left];
+    s[left] = s[right];
+    s[right] = temp;
+    left++;
+    right--;
+  }
+}
+
+// Concise alternative: for loop with two variables + tuple swap
+// static void ReverseString(char[] s)
+// {
+//   for (int left = 0, right = s.Length - 1; left < right; left++, right--)
+//     (s[left], s[right]) = (s[right], s[left]);
+// }

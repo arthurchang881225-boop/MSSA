@@ -10,4 +10,19 @@ Expected Output :
 */
 
 
-// TODO: write your solution here
+Console.Write("How many numbers to print: ");
+int n = int.Parse(Console.ReadLine());
+PrintNaturalNumbers(n);
+Console.WriteLine(); // Move to the next line after printing all numbers
+
+void PrintNaturalNumbers(int n)
+{
+    if (n <= 0)
+    {
+        return; // Base case: if n is less than or equal to 0, return
+    }
+
+    PrintNaturalNumbers(n - 1); // Recursive call with n-1, calls the function again with a decremented value of n, and continues until it reaches the base case (n <= 0). This builds up the call stack, and once the base case is reached, the function starts returning back through the call stack.
+    Console.Write(n + " "); // Print the current number after the recursive call
+
+}

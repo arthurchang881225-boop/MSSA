@@ -16,4 +16,45 @@ Explanation: The last word is "moon" with length 4.
 */
 
 
-// TODO: write your solution here
+Console.Write("Input a string: ");
+string inputString = Console.ReadLine();
+int lengthOfLastWord = LengthOfLastWord(inputString);
+Console.WriteLine($"Output: {lengthOfLastWord}");
+
+
+int LengthOfLastWord(string s)
+  {
+  // Trim the string to remove leading and trailing spaces
+  s = s.Trim();
+
+  // Split the string by spaces
+  string[] words = s.Split(' ');
+
+  // Return the length of the last word
+  return words[words.Length - 1].Length;
+  }
+
+/*
+// Approach B: scan backward from the end - O(k) time, O(1) memory
+// Only looks at the trailing spaces and the last word, never the rest of the string
+int LengthOfLastWord(string s)
+{
+    int i = s.Length - 1;
+
+    // Phase 1: skip trailing spaces
+    while (i >= 0 && s[i] == ' ')
+    {
+        i--;
+    }
+
+    // Phase 2: count characters until we hit a space or the start of the string
+    int length = 0;
+    while (i >= 0 && s[i] != ' ')
+    {
+        length++;
+        i--;
+    }
+
+    return length;
+}
+*/

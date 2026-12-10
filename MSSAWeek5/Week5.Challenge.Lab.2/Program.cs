@@ -28,4 +28,12 @@ Explanation: n = 9 since there are 9 numbers, so all numbers are in the range [0
 */
 
 
-// TODO: write your solution here
+int [] nums = { 3, 0, 1 }; // Example input; you can change this to test other cases
+
+int n = nums.Length;
+int expectedSum = n * (n + 1) / 2;
+int actualSum = nums.Sum();
+int missingNumber = expectedSum - actualSum;
+Console.WriteLine($"The missing number is: {missingNumber}");
+
+

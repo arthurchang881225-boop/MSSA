@@ -18,4 +18,33 @@ Addition of the right Diagonal elements is :5
 */
 
 
-// TODO: write your solution here
+Console.Write("Input the size of the square matrix: ");
+int size = int.TryParse(Console.ReadLine(), out int parsedSize) ? parsedSize : 0; // Default to 0 if input is invalid
+int[,] matrix = new int[size, size]; 
+
+Console.WriteLine("Input elements in the first matrix:");
+for (int i = 0; i < size; i++)
+{
+    for (int j = 0; j < size; j++)
+    {
+        Console.Write($"element - [{i}],[{j}] : ");
+        matrix[i, j] = int.TryParse(Console.ReadLine(), out int parsedElement) ? parsedElement : 0; // Default to 0 if input is invalid
+    }
+}
+
+Console.WriteLine("The matrix is:");
+for (int i = 0; i < size; i++)
+{
+    for (int j = 0; j < size; j++)
+    {
+        Console.Write(matrix[i, j] + " ");
+    }
+    Console.WriteLine();
+}
+
+int rightDiagonalSum = 0;
+for (int i = 0; i < size; i++)
+{
+    rightDiagonalSum += matrix[i, size - 1 - i];
+}
+Console.WriteLine($"Addition of the right Diagonal elements is: {rightDiagonalSum}");
